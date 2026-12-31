@@ -1,0 +1,294 @@
+{
+  "calls": [
+    {
+      "name": "constructor",
+      "calldata": [
+        11,
+        33,
+        0,
+        "122537101324847",
+        6,
+        0,
+        "1668050786",
+        4
+      ],
+      "expect": [],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "owner",
+      "calldata": [],
+      "expect": [
+        11
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "default_provider",
+      "calldata": [],
+      "expect": [
+        33
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_lock_data",
+      "calldata": [],
+      "expect": [
+        0,
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_lock",
+      "calldata": [
+        0
+      ],
+      "expect": [
+        11,
+        11
+      ],
+      "caller": 11,
+      "address": 12345,
+      "seed": [
+        [
+          [
+            "lockers"
+          ],
+          1
+        ],
+        [
+          {
+            "poseidon": [
+              "lockers",
+              0
+            ],
+            "offset": 0
+          },
+          11
+        ],
+        [
+          {
+            "poseidon": [
+              "lockers",
+              0
+            ],
+            "offset": 1
+          },
+          11
+        ]
+      ]
+    },
+    {
+      "name": "get_lock_data",
+      "calldata": [],
+      "expect": [
+        1,
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "encode_book_key",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "is_opened",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "open",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "is_opened",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        1
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expect": [
+        "0x5a65726f20756e6974"
+      ],
+      "caller": 11,
+      "address": 12345,
+      "status": "panic"
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        524288,
+        1,
+        0,
+        0
+      ],
+      "expect": [
+        "0x696e76616c69645f7469636b"
+      ],
+      "caller": 11,
+      "address": 12345,
+      "status": "panic"
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        0,
+        17,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d33070000000000000000",
+        1700,
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "cancel",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d33070000000000000000",
+        18,
+        0
+      ],
+      "expect": [
+        "0x43616e63656c206661696c6564"
+      ],
+      "caller": 11,
+      "address": 12345,
+      "status": "panic"
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        0
+      ],
+      "expect": [
+        17
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_order",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d33070000000000000000"
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d33070000000000000000",
+        0,
+        17,
+        0,
+        17,
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "cancel",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d33070000000000000000",
+        0,
+        0
+      ],
+      "expect": [
+        1700,
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "is_empty",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        1
+      ],
+      "caller": 11,
+      "address": 12345
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+/target/
+/.snfoundry_cache/
+/.snforge_scarb_plugin_cache/
+.env
+.DS_Store
+/.ruff_cache/
+__pycache__/

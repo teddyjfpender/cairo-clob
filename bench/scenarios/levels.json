@@ -1,0 +1,2076 @@
+{
+  "calls": [
+    {
+      "name": "constructor",
+      "calldata": [
+        11,
+        33,
+        0,
+        "122537101324847",
+        6,
+        0,
+        "1668050786",
+        4
+      ],
+      "expect": [],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "owner",
+      "calldata": [],
+      "expect": [
+        11
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "default_provider",
+      "calldata": [],
+      "expect": [
+        33
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_lock_data",
+      "calldata": [],
+      "expect": [
+        0,
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_lock",
+      "calldata": [
+        0
+      ],
+      "expect": [
+        11,
+        11
+      ],
+      "caller": 11,
+      "address": 12345,
+      "seed": [
+        [
+          [
+            "lockers"
+          ],
+          1
+        ],
+        [
+          {
+            "poseidon": [
+              "lockers",
+              0
+            ],
+            "offset": 0
+          },
+          11
+        ],
+        [
+          {
+            "poseidon": [
+              "lockers",
+              0
+            ],
+            "offset": 1
+          },
+          11
+        ]
+      ]
+    },
+    {
+      "name": "get_lock_data",
+      "calldata": [],
+      "expect": [
+        1,
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "encode_book_key",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "is_opened",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "open",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "is_opened",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        1
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x7ffff",
+        15003,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d330707ffff0000000000",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x800000000000010fffffffffffffffffffffffffffffffffffffffffff80002",
+        15003,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307f800010000000000",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x7fffe",
+        15003,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d330707fffe0000000000",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x800000000000010fffffffffffffffffffffffffffffffffffffffffff80003",
+        15003,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307f800020000000000",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x0",
+        15003,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d33070000000000000000",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x7f",
+        15003,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d330700007f0000000000",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x80",
+        15003,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d33070000800000000000",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x81",
+        15003,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d33070000810000000000",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff82",
+        15003,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307ffff810000000000",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff81",
+        15003,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307ffff800000000000",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff80",
+        15003,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307ffff7f0000000000",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0xff",
+        15003,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d33070000ff0000000000",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x100",
+        15003,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d33070001000000000000",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff01",
+        15003,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307ffff000000000000",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff00",
+        15003,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307fffeff0000000000",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0xffff",
+        15003,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d330700ffff0000000000",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffff0001",
+        15003,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307ff00000000000000",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x15555",
+        15003,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d33070155550000000000",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x800000000000010fffffffffffffffffffffffffffffffffffffffffffd5557",
+        15003,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307fd55560000000000",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "make",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x3ffff",
+        15003,
+        0,
+        0
+      ],
+      "expect": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d330703ffff0000000000",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_highest",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        "0x7ffff"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "max_less_than",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x7ffff"
+      ],
+      "expect": [
+        "0x7fffe"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "take",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x7ffff",
+        15004,
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0",
+        "0x1",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "claim",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d330707ffff0000000000",
+        0
+      ],
+      "expect": [
+        "0x0",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x7ffff"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_highest",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        "0x7fffe"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "max_less_than",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x7fffe"
+      ],
+      "expect": [
+        "0x3ffff"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "take",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x7fffe",
+        15004,
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0",
+        "0x1",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "claim",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d330707fffe0000000000",
+        0
+      ],
+      "expect": [
+        "0x0",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x7fffe"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_highest",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        "0x3ffff"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "max_less_than",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x3ffff"
+      ],
+      "expect": [
+        "0x15555"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "take",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x3ffff",
+        15004,
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0",
+        "0x1",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "claim",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d330703ffff0000000000",
+        0
+      ],
+      "expect": [
+        "0x0",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x3ffff"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_highest",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        "0x15555"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "max_less_than",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x15555"
+      ],
+      "expect": [
+        "0xffff"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "take",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x15555",
+        15004,
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0",
+        "0xf1",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "claim",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d33070155550000000000",
+        0
+      ],
+      "expect": [
+        "0xf0",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x15555"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_highest",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        "0xffff"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "max_less_than",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0xffff"
+      ],
+      "expect": [
+        "0x100"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "take",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0xffff",
+        15004,
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0",
+        "0x85b",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "claim",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d330700ffff0000000000",
+        0
+      ],
+      "expect": [
+        "0x85a",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0xffff"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_highest",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        "0x100"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "max_less_than",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x100"
+      ],
+      "expect": [
+        "0xff"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "take",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x100",
+        15004,
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0",
+        "0x16506e",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "claim",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d33070001000000000000",
+        0
+      ],
+      "expect": [
+        "0x16506d",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x100"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_highest",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        "0xff"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "max_less_than",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0xff"
+      ],
+      "expect": [
+        "0x81"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "take",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0xff",
+        15004,
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0",
+        "0x165100",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "claim",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d33070000ff0000000000",
+        0
+      ],
+      "expect": [
+        "0x1650ff",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0xff"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_highest",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        "0x81"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "max_less_than",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x81"
+      ],
+      "expect": [
+        "0x80"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "take",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x81",
+        15004,
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0",
+        "0x169970",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "claim",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d33070000810000000000",
+        0
+      ],
+      "expect": [
+        "0x16996f",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x81"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_highest",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        "0x80"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "max_less_than",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x80"
+      ],
+      "expect": [
+        "0x7f"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "take",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x80",
+        15004,
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0",
+        "0x169a04",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "claim",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d33070000800000000000",
+        0
+      ],
+      "expect": [
+        "0x169a03",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x80"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_highest",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        "0x7f"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "max_less_than",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x7f"
+      ],
+      "expect": [
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "take",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x7f",
+        15004,
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0",
+        "0x169a98",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "claim",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d330700007f0000000000",
+        0
+      ],
+      "expect": [
+        "0x169a97",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x7f"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_highest",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "max_less_than",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x0"
+      ],
+      "expect": [
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff82"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "take",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x0",
+        15004,
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0",
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "claim",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d33070000000000000000",
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x0"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_highest",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff82"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "max_less_than",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff82"
+      ],
+      "expect": [
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff81"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "take",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff82",
+        15004,
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0",
+        "0x172f73",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "claim",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307ffff810000000000",
+        0
+      ],
+      "expect": [
+        "0x172f72",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff82"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_highest",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff81"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "max_less_than",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff81"
+      ],
+      "expect": [
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff80"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "take",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff81",
+        15004,
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0",
+        "0x17300b",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "claim",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307ffff800000000000",
+        0
+      ],
+      "expect": [
+        "0x17300a",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff81"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_highest",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff80"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "max_less_than",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff80"
+      ],
+      "expect": [
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff01"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "take",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff80",
+        15004,
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0",
+        "0x1730a3",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "claim",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307ffff7f0000000000",
+        0
+      ],
+      "expect": [
+        "0x1730a2",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff80"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_highest",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff01"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "max_less_than",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff01"
+      ],
+      "expect": [
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff00"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "take",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff01",
+        15004,
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0",
+        "0x177c82",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "claim",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307ffff000000000000",
+        0
+      ],
+      "expect": [
+        "0x177c81",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff01"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_highest",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff00"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "max_less_than",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff00"
+      ],
+      "expect": [
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffff0001"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "take",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff00",
+        15004,
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0",
+        "0x177d1c",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "claim",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307fffeff0000000000",
+        0
+      ],
+      "expect": [
+        "0x177d1b",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffffff00"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_highest",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffff0001"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "max_less_than",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffff0001"
+      ],
+      "expect": [
+        "0x800000000000010fffffffffffffffffffffffffffffffffffffffffffd5557"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "take",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffff0001",
+        15004,
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0",
+        "0x3ebc1921",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "claim",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307ff00000000000000",
+        0
+      ],
+      "expect": [
+        "0x3ebc1920",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x800000000000010ffffffffffffffffffffffffffffffffffffffffffff0001"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_highest",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        "0x800000000000010fffffffffffffffffffffffffffffffffffffffffffd5557"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "max_less_than",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x800000000000010fffffffffffffffffffffffffffffffffffffffffffd5557"
+      ],
+      "expect": [
+        "0x800000000000010fffffffffffffffffffffffffffffffffffffffffff80003"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "take",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x800000000000010fffffffffffffffffffffffffffffffffffffffffffd5557",
+        15004,
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0",
+        "0x35046140a11a",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "claim",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307fd55560000000000",
+        0
+      ],
+      "expect": [
+        "0x35046140a119",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x800000000000010fffffffffffffffffffffffffffffffffffffffffffd5557"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_highest",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        "0x800000000000010fffffffffffffffffffffffffffffffffffffffffff80003"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "max_less_than",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x800000000000010fffffffffffffffffffffffffffffffffffffffffff80003"
+      ],
+      "expect": [
+        "0x800000000000010fffffffffffffffffffffffffffffffffffffffffff80002"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "take",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x800000000000010fffffffffffffffffffffffffffffffffffffffffff80003",
+        15004,
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0",
+        "0x11c595b401a4f3dc7da2fd658",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "claim",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307f800020000000000",
+        0
+      ],
+      "expect": [
+        "0x11c595b401a4f3dc7da2fd657",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x800000000000010fffffffffffffffffffffffffffffffffffffffffff80003"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_highest",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        "0x800000000000010fffffffffffffffffffffffffffffffffffffffffff80002"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "take",
+      "calldata": [
+        101,
+        202,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        "0x800000000000010fffffffffffffffffffffffffffffffffffffffffff80002",
+        15004,
+        0
+      ],
+      "expect": [
+        "0x16e48c",
+        "0x0",
+        "0x11c60afbf8860414eaec8eeee",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "claim",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307f800010000000000",
+        0
+      ],
+      "expect": [
+        "0x11c60afbf8860414eaec8eeed",
+        "0x0"
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "get_depth",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307",
+        "0x800000000000010fffffffffffffffffffffffffffffffffffffffffff80002"
+      ],
+      "expect": [
+        0
+      ],
+      "caller": 11,
+      "address": 12345
+    },
+    {
+      "name": "is_empty",
+      "calldata": [
+        "0x532454afe2ae0f7eb6c05c539277d42a307d9cd1a1d3307"
+      ],
+      "expect": [
+        1
+      ],
+      "caller": 11,
+      "address": 12345
+    }
+  ]
+}
