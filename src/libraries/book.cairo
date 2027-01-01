@@ -176,11 +176,38 @@ pub impl BookImpl of BookTrait {
         }
     }
 
+    // claim already loaded this order. Keep this specialization in sync with
+    // calculate_claimable_unit and pass pending before changing the order.
+    fn hc_with_calculate_claimable_unit(self: @Book, tick: Tick, index: u64, hc_cached: u64) -> u64 {
+        let mut queue = Self::_get_queue(self, tick);
+        let order_unit = hc_cached;
+        let length: u64 = Self::_get_orders_length(@queue);
+
+        if index + TWO_POW_15 < length {
+            return order_unit;
+        }
+        let mut total_claimable_of = *self.total_claimable_of;
+        let total_claimable_unit = total_claimable_of.get(tick);
+        let l = length & MASK_15;
+        let r = (index + 1) & MASK_15;
+        let range_right = if l < r {
+            queue.tree.query(l.into(), r.into())
+        } else {
+            queue.tree.total() - queue.tree.query(r.into(), l.into())
+        };
+
+        if range_right - order_unit >= total_claimable_unit {
+            0
+        } else if range_right <= total_claimable_unit {
+            order_unit
+        } else {
+            total_claimable_unit - (range_right - order_unit)
+        }
+    }
+
     fn make(ref self: Book, tick: Tick, unit: u64, provider: ContractAddress) -> u64 {
         assert(unit != 0, Errors::ZERO_UNIT);
-        if !self.tick_bitmap.has(tick) {
-            self.tick_bitmap.set(tick);
-        }
+        self.tick_bitmap.hc_unless_has_set(tick);
 
         let mut queue = Self::_get_queue(@self, tick);
         // Todo
@@ -257,7 +284,7 @@ pub impl BookImpl of BookTrait {
     fn claim(ref self: Book, tick: Tick, index: u64) -> u64 {
         let mut queue = Self::_get_queue(@self, tick);
         let mut order = Self::_get_order(@queue, index);
-        let claimable_unit = Self::calculate_claimable_unit(@self, tick, index);
+        let claimable_unit = Self::hc_with_calculate_claimable_unit(@self, tick, index, order.pending);
         order.pending -= claimable_unit;
         Self::_set_order(ref queue, index, order);
         claimable_unit

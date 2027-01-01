@@ -52,6 +52,33 @@ pub impl TickBitmapImpl of TickBitmapTrait {
         }
     }
 
+    // make is idempotent at an occupied tick. Reuse the leaf read for insertion.
+    fn hc_unless_has_set(ref self: TickBitmap, tick: Tick) {
+        let (b0b1, b2) = Self::_split(tick);
+        let mut mask: u256 = hc_pow2(b2.into()).into();
+        let b2Bitmap = Self::_get(@self, b0b1.into());
+        if b2Bitmap & mask == mask {
+            return;
+        }
+        assert(b2Bitmap & mask == 0, 'AlreadyExistsError');
+
+        Self::_set(ref self, b0b1.into(), b2Bitmap | mask);
+        if b2Bitmap == 0 {
+            mask = hc_pow2((b0b1 & 0xff).into()).into();
+            let b1BitmapKey = ~(b0b1 / 256);
+            let b1Bitmap = Self::_get(@self, b1BitmapKey.into());
+            Self::_set(ref self, b1BitmapKey.into(), b1Bitmap | mask);
+            if b1Bitmap == 0 {
+                Self::_set(
+                    ref self,
+                    B0_BITMAP_KEY,
+                    Self::_get(@self, B0_BITMAP_KEY)
+                        | hc_pow2((~b1BitmapKey).into()).into(),
+                );
+            }
+        }
+    }
+
     fn clear(ref self: TickBitmap, tick: Tick) {
         let (b0b1, b2) = Self::_split(tick);
         let mut mask: u256 = hc_pow2(b2.into()).into();

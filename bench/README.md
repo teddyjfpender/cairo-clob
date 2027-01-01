@@ -26,17 +26,32 @@ The baseline explicitly selects the original two-cell u256 locker write and uses
 
 | Scenario | Calls | Baseline | Source | Selected |
 | --- | ---: | ---: | ---: | ---: |
-| [Book lifecycle](scenarios/book.json) | 67 | 43,868,010 | 30,600,631 | 29,713,019 |
-| [Trading](scenarios/trade.json) | 46 | 47,476,780 | 32,134,352 | 31,025,686 |
-| [Price levels](scenarios/levels.json) | 130 | 146,685,996 | 103,341,129 | 99,708,989 |
-| [FIFO queue](scenarios/fifo.json) | 290 | 381,582,218 | 292,027,158 | 284,537,609 |
-| [Rejected orders](scenarios/rollback.json) | 18 | 11,201,966 | 10,129,778 | 6,226,931 |
-| [Interleaved fills and claims](scenarios/mixed.json) | 922 | 1,555,277,610 | 1,111,558,107 | 1,078,233,042 |
-| **Total** | **1,473** | **2,186,092,580** | **1,579,791,155** | **1,529,445,276** |
+| [Book lifecycle](scenarios/book.json) | 67 | 43,868,010 | 30,220,709 | 29,327,515 |
+| [Trading](scenarios/trade.json) | 46 | 47,476,780 | 31,566,864 | 30,450,260 |
+| [Price levels](scenarios/levels.json) | 130 | 146,685,996 | 101,449,769 | 97,791,169 |
+| [FIFO queue](scenarios/fifo.json) | 290 | 381,582,218 | 290,374,002 | 282,853,270 |
+| [Rejected orders](scenarios/rollback.json) | 18 | 11,201,966 | 10,035,656 | 6,175,327 |
+| [Interleaved fills and claims](scenarios/mixed.json) | 922 | 1,555,277,610 | 1,098,952,452 | 1,065,502,188 |
+| **Total** | **1,473** | **2,186,092,580** | **1,562,599,452** | **1,512,099,729** |
 
-Only the first two workloads guided the search. Each file starts with fresh local state. The 922-call sequence heavily weights FIFO claims. The aggregate savings depend on this call mix.
+The selected Sierra class hash is `0x019834ef3adfabc0a4fd41733ab43b96a179eabaae44f031cf228c56375195ca`. Its stock compilation uses 76,556 words compared with 65,871 on the original. The selected class saves 17,345,547 gas over the [earlier checked result](https://github.com/teddyjfpender/cairo-clob/tree/a4600c47bece7d35e291d1041d45b802ace5ae44/bench).
 
-The runner checks expected returns and panics, ordered effects and syscall charges. It ignores absolute gas balances at syscall boundaries. Each selected call must cost at most its baseline. The source alone has one known regression. Rejecting a zero-unit order in the rollback workload costs 2,336,676 gas versus 2,244,242 originally. The checked class uses 243,307 on that call.
+The first two workloads guided tuning. The other four helped screen candidates for regressions. Each file starts with fresh local state. The 922-call sequence heavily weights FIFO claims. The aggregate savings depend on this call mix.
+
+The runner checks expected returns and panics, ordered effects and syscall charges. It ignores absolute gas balances at syscall boundaries. Each selected call must cost at most its baseline. The source alone has one known regression. Rejecting a zero-unit order in the rollback workload costs 2,292,895 gas versus 2,244,242 originally. The checked class uses 243,307 on that call.
+
+## Checking storage reuse
+
+The make path reads the bitmap leaf once before deciding whether to set a bit. The claim path passes the pending quantity to a specialized calculation before updating the order. Both the source and selected classes eliminate 752 of the baseline's 36,595 reads across these scenarios.
+
+Replay allows an identical successful read to disappear only within a consecutive run of successful reads in a successful call. The domain, key, value and charge must match. Any other effect ends the window. Writes, events, failed calls and all remaining effects must match in order. The script checks syscall counts and matches all 30 distinct changed trace shapes to [Lean statements](ReadReuse.lean). Run the negative controls and the independent proof check separately with Python and Lean 4.37.1.
+
+```sh
+python3 -m unittest discover -s bench
+lean bench/ReadReuse.lean
+```
+
+The Lean theorem establishes equal ordered state transitions or rollback under a model of deterministic, side-effect-free reads. The proof depends on faithful trace capture and assumes sufficient gas with no observation of the remaining balance. It covers these observed paths. It does not establish equivalence for every order sequence, gas budget or external callback.
 
 ## What is verified
 

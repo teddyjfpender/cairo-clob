@@ -50,7 +50,9 @@ For implementation details, follow [book operations](src/libraries/book.cairo) i
 
 ## Performance and verification
 
-The standard release build includes the source optimizations. An optional checked Sierra pass produces a separate BookManager class. Across 1,473 local calls the source build saved **27.73%** and the checked class saved **30.04%** against the same baseline. These figures measure BookManager execution under a seeded lock. They exclude controller settlement, transaction fees and network pricing.
+The standard release build includes the source optimizations. An optional checked Sierra pass produces a separate BookManager class. Across 1,473 local calls the source build saved **28.52%** and the checked class saved **30.83%** against the same baseline. These figures measure BookManager execution under a seeded lock. They exclude controller settlement, transaction fees and network pricing.
+
+The make path now reuses the price bitmap lookup. The claim path reuses the pending quantity from the order already in memory. Together these changes removed 752 storage reads across the benchmark. The selected class was cheaper on 1,452 calls and tied on 21. The storage result is experimental and depends on the tested paths and gas budgets.
 
 See [the benchmark guide](bench/README.md) for the class hashes, replay commands, workloads and the one source-only regression.
 

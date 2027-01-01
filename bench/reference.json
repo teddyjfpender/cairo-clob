@@ -1,88 +1,94 @@
 {
   "sha256": {
     "baseline": "4c4e58a31135055be1295ce434f7f6ccd860cdc8b90cda8e57435da17505f7c2",
-    "source": "9328859994cd633edbeefb62e4cc0cfb5fed3797d6788bcffa02afff2b18489b",
-    "selected": "225b65b049dcb26be61189ca495e2c6e85c22ff335626dce37353b4e9ce34af8"
+    "source": "2e549a0a9ca19ddb22a254215dd96963078de31b26f97002d12c76f5d4439b98",
+    "selected": "5bbf904a7a387bdd7bf71b111477fa08eea68957c4be2d5d87631d5133adca96"
   },
-  "selected_class_hash": "0x01683f10a27017d045fb677fbfca0b0331e05a2272287e86bb938c98a72f9325",
+  "selected_class_hash": "0x019834ef3adfabc0a4fd41733ab43b96a179eabaae44f031cf228c56375195ca",
   "workloads": {
     "book": {
       "calls": 67,
       "baseline": 43868010,
-      "source": 30600631,
-      "selected": 29713019,
-      "saved_pct": 32.267,
+      "source": 30220709,
+      "selected": 29327515,
+      "saved_pct": 33.146,
       "cheaper": 61,
       "dearer": 0,
       "steps": [
         176163,
-        83012
-      ]
+        81861
+      ],
+      "removed_reads": 16
     },
     "trade": {
       "calls": 46,
       "baseline": 47476780,
-      "source": 32134352,
-      "selected": 31025686,
-      "saved_pct": 34.651,
+      "source": 31566864,
+      "selected": 30450260,
+      "saved_pct": 35.863,
       "cheaper": 43,
       "dearer": 0,
       "steps": [
         190189,
-        86617
-      ]
+        84914
+      ],
+      "removed_reads": 24
     },
     "levels": {
       "calls": 130,
       "baseline": 146685996,
-      "source": 103341129,
-      "selected": 99708989,
-      "saved_pct": 32.026,
+      "source": 101449769,
+      "selected": 97791169,
+      "saved_pct": 33.333,
       "cheaper": 127,
       "dearer": 0,
       "steps": [
         588480,
-        284409
-      ]
+        278735
+      ],
+      "removed_reads": 80
     },
     "fifo": {
       "calls": 290,
       "baseline": 381582218,
-      "source": 292027158,
-      "selected": 284537609,
-      "saved_pct": 25.432,
+      "source": 290374002,
+      "selected": 282853270,
+      "saved_pct": 25.874,
       "cheaper": 287,
       "dearer": 0,
       "steps": [
         1532290,
-        853297
-      ]
+        848355
+      ],
+      "removed_reads": 72
     },
     "rollback": {
       "calls": 18,
       "baseline": 11201966,
-      "source": 10129778,
-      "selected": 6226931,
-      "saved_pct": 44.412,
+      "source": 10035656,
+      "selected": 6175327,
+      "saved_pct": 44.873,
       "cheaper": 15,
       "dearer": 0,
       "steps": [
         28489,
-        17167
-      ]
+        16997
+      ],
+      "removed_reads": 2
     },
     "mixed": {
       "calls": 922,
       "baseline": 1555277610,
-      "source": 1111558107,
-      "selected": 1078233042,
-      "saved_pct": 30.673,
+      "source": 1098952452,
+      "selected": 1065502188,
+      "saved_pct": 31.491,
       "cheaper": 919,
       "dearer": 0,
       "steps": [
         6407866,
-        3315791
-      ]
+        3280562
+      ],
+      "removed_reads": 558
     }
   }
 }

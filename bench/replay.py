@@ -6,6 +6,7 @@ import json
 import subprocess
 import tempfile
 import zipfile
+from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -40,7 +41,53 @@ def normalize(row):
     return row["syscalls"], result
 
 
+def check_effects(original, call, label):
+    """Permit only repeated successful reads to disappear in read-only windows."""
+    old_counts, old = normalize(original)
+    new_counts, new = normalize(call)
+    if old == new:
+        require(old_counts == new_counts, label + " syscall counts")
+        return 0
+    require(
+        original["status"] == call["status"] == "success", label + " failed effects"
+    )
+    seen = set()
+    i = 0
+    for effect in old:
+        read = effect[0] == "StorageRead" and len(effect) == 6 and effect[4] == "0"
+        if i < len(new) and effect == new[i]:
+            i += 1
+        else:
+            require(read and tuple(effect) in seen, label + " changed effect")
+        if read:
+            seen.add(tuple(effect))
+        else:
+            seen.clear()
+    require(i == len(new), label + " inserted effect")
+    removed = len(old) - i
+    expected = Counter(old_counts)
+    expected["StorageRead"] -= removed
+    require(expected == Counter(new_counts), label + " syscall counts")
+    return removed
+
+
+def trace_shape(original, selected):
+    """Number complete effect tuples consistently across the two calls."""
+    ids = {}
+
+    def actions(call):
+        result = []
+        for effect in normalize(call)[1]:
+            read = effect[0] == "StorageRead" and len(effect) == 6 and effect[4] == "0"
+            index = ids.setdefault(json.dumps(effect, sort_keys=True), len(ids))
+            result.append(("fetchRead " if read else "barrier ") + str(index))
+        return "compact [] [" + ",".join(result) + "]"
+
+    return actions(original) + " = " + actions(selected)
+
+
 def replay(work, classes):
+    shapes = set()
     for stage, path in classes.items():
         run("hc-oracle", "class-inputs", path, "-o", work / stage)
         run("hc-oracle", "class-casm", path, "-o", work / stage / "stock.json")
@@ -73,6 +120,7 @@ def replay(work, classes):
             )["calls"]
             if stage == "baseline":
                 base = calls
+            removed = 0
             for i, (spec, original, call) in enumerate(
                 zip(plan["calls"], base, calls, strict=True)
             ):
@@ -86,7 +134,14 @@ def replay(work, classes):
                     == [int(str(x), 0) for x in spec["expect"]],
                     label + " response",
                 )
-                require(normalize(original) == normalize(call), label + " effects")
+                require(
+                    original["execution_context"] == call["execution_context"],
+                    label + " context",
+                )
+                difference = check_effects(original, call, label)
+                removed += difference
+                if stage == "selected" and difference:
+                    shapes.add(trace_shape(original, call))
                 require(
                     call["gas_counter"] + call["gas_consumed"]
                     == spec.get("gas", 1 << 40),
@@ -97,10 +152,22 @@ def replay(work, classes):
                         call["gas_consumed"] <= original["gas_consumed"],
                         label + " regression",
                     )
+            if stage != "baseline":
+                require(removed == expected["removed_reads"], f"{name} {stage} reads")
             gas = sum(c["gas_consumed"] for c in calls)
             require(gas == expected[stage], f"{name} {stage} gas changed to {gas}")
             totals.append(gas)
         print(f"{name:10} {len(base):6}", *(f"{n:12}" for n in totals), flush=True)
+
+    statements = {
+        line.split(" : ", 1)[1].split(" := ", 1)[0]
+        for line in (HERE / "ReadReuse.lean").read_text().splitlines()
+        if line.startswith("theorem replay")
+    }
+    require(shapes == statements, "observed traces differ from Lean obligations")
+    print(
+        f"Matched {len(shapes)} trace shapes. Run lean bench/ReadReuse.lean to check proofs."
+    )
 
 
 def main():
