@@ -54,7 +54,7 @@ The standard release build includes the source optimizations. An optional checke
 
 The make path now reuses the price bitmap lookup. The claim path reuses the pending quantity from the order already in memory. Together these changes removed 752 storage reads across the benchmark. The selected class was cheaper on 1,452 calls and tied on 21. The storage result is experimental and depends on the tested paths and gas budgets.
 
-See [the benchmark guide](bench/README.md) for the class hashes, replay commands, workloads and the one source-only regression.
+Browse the [commit-by-commit metrics](bench/history.json) or see [the benchmark guide](bench/README.md) for the class hashes, replay commands, workloads and the one source-only regression.
 
 ## Provenance
 

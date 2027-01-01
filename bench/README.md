@@ -58,3 +58,33 @@ The Lean theorem establishes equal ordered state transitions or rollback under a
 The checker covers the Sierra step from the source build to the selected class across 67 entry points under value-level Sierra semantics, until the input program runs out of gas. The original-to-source comparison is empirical. A changed source digest stops replay so the old receipt cannot be silently reused for another build.
 
 These local runs seed a lock and give each call a high gas budget. They exclude external hook execution, real token transfers, transaction validation, settlement and network pricing. Use the controller tests for local token flows. The 264-order stress sequence does not cover a full 32,768-slot queue rollover.
+
+## Commit time series
+
+[history.json](history.json) maps each measured full Git commit ID to its
+commit date, Scarb version, workload digest and three stage snapshots.
+Sort by `committed_at` and compare matching `workloads_sha256` values.
+The `selected` stage is the checked Sierra artifact. The `source` stage
+is the standard release build. Savings and per-call comparisons use the
+baseline of that same snapshot. For change since the previous commit,
+subtract the corresponding raw values across snapshots.
+
+Each stage contains `total`, `scenarios` and `entries` grouped by name.
+For example, `stages.selected.entries.claim.gas_p95` uses nearest rank
+across all claim invocations including reverts. The lower median is an
+observed call. VM steps, memory holes, builtin and syscall counts are sums.
+Gas is local execution gas. Code size is recorded once per class.
+
+After committing a new benchmark and verifying its receipt with replay.py,
+run the following from the repository root using Python 3.12+ and the same
+tools as replay. Use trusted revisions only. The series tool builds a Git
+archive, checks the class digests, behavior, effects and gas, and refuses
+to overwrite conflicting snapshots. It does not recheck Sierra witnesses.
+
+```sh
+python3 bench/series.py HEAD
+git add bench/history.json
+```
+
+Commit the updated history separately. Documentation-only commits need no
+new measurement. The key identifies the source and artifacts under test.
